@@ -1,20 +1,22 @@
 # main.py
-import tkinter as tk
+import sys
+from PyQt6.QtWidgets import QApplication
 from controlador import ControladorAutomata
 from vista import InterfazConversor
 
-def ejecutar():
-    # 1. Crear ventana principal
-    raiz = tk.Tk()
+def main():
+    # Instanciar la aplicación de Qt
+    app = QApplication(sys.argv)
     
-    # 2. Instanciar el controlador
+    # Inicializar el Controlador (tu lógica de negocio intacta)
     controlador = ControladorAutomata()
     
-    # 3. Iniciar la vista (interfaz) pasándole la ventana y el controlador
-    app = InterfazConversor(raiz, controlador)
+    # Inicializar la Vista de PyQt6 pasándole el controlador
+    ventana = InterfazConversor(controlador)
+    ventana.show()
     
-    # 4. Arrancar la aplicación
-    raiz.mainloop()
+    # Ejecutar el bucle de la aplicación
+    sys.exit(app.exec())
 
 if __name__ == "__main__":
-    ejecutar()
+    main()

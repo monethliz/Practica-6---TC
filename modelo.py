@@ -1,4 +1,5 @@
-# modelo.py
+#Cerón Samperio Lizeth Montserrat
+#Higuera Pineda Angel Abraham
 
 class Automata:
     def __init__(self):

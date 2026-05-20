@@ -1,6 +1,10 @@
-# controlador.py
+#Cerón Samperio Lizeth Montserrat
+#Higuera Pineda Angel Abraham
+
 from modelo import Automata, ConvertidorAFN
 from vista import VistaAutomata
+import os
+import shutil
 
 class ControladorAutomata:
     def __init__(self):
@@ -58,8 +62,22 @@ class ControladorAutomata:
 
         return reporte
 
-    def obtener_archivos_jflap(self):
-        """Retorna el código XML en texto plano para el AFN y el AFD"""
-        xml_afn = VistaAutomata.generar_xml_jflap(self.afn)
-        xml_afd = VistaAutomata.generar_xml_jflap(self.afd)
-        return xml_afn, xml_afd
+    def procesar_archivos(self, ruta_archivo):
+        """Carga el archivo, convierte el autómata y genera el reporte."""
+        self.cargar_archivo(ruta_archivo)
+        return self.obtener_reporte_conversion()
+
+    def guardar_reporte_texto(self, ruta_destino, contenido):
+        """Lógica pura para guardar un archivo de texto."""
+        with open(ruta_destino, 'w', encoding='utf-8') as f:
+            f.write(contenido)
+
+    def exportar_imagenes(self, carpeta_destino, ruta_tmp_afn, ruta_tmp_afd):
+        """Lógica pura para copiar y renombrar las imágenes a su destino final."""
+        destino_afn = os.path.join(carpeta_destino, "AFN_entrada.png")
+        destino_afd = os.path.join(carpeta_destino, "AFD_salida.png")
+        
+        shutil.copy(ruta_tmp_afn + ".png", destino_afn)
+        shutil.copy(ruta_tmp_afd + ".png", destino_afd)
+        
+        return destino_afn, destino_afd
